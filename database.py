@@ -20,6 +20,7 @@ def criar_tabelas():
             disponivel INTEGER DEFAULT 1
         )
     """)
+
     con.execute("""
         CREATE TABLE IF NOT EXISTS pedidos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,16 +38,13 @@ def criar_tabelas():
 
 def popular_iniciais():
     con = conectar()
-    total = con.execute(
-        "SELECT COUNT(*) FROM cardapio"
-    ).fetchone()[0]
+    total = con.execute("SELECT COUNT(*) FROM cardapio").fetchone()[0]
     if total == 0:
         iniciais = [
             (
-                "Smash Burguer Artesanal",
+                "Smash Burger Artesanal",
                 "Lanches",
-                "Dois blends de 100g, cheddar cremoso, bacon crocante e maionese "
-                "da casa no pão brioche.",
+                "Dois blends de 100g, cheddar cremoso, bacon crocante e maionese da casa no pão brioche.",
                 34.90,
                 "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
                 1
@@ -54,8 +52,7 @@ def popular_iniciais():
             (
                 "Pizza Margherita Napoletana",
                 "Pizzas",
-                "Molho de tomate pelati, mussarela de búfala, manjericão fresco e "
-                "azeite extravirgem.",
+                "Molho de tomate pelati, mussarela de búfala, manjericão fresco e azeite extravirgem.",
                 52.00,
                 "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600",
                 1
@@ -63,8 +60,7 @@ def popular_iniciais():
             (
                 "Filé à Parmegiana",
                 "Pratos Executivos",
-                "Filé empanado crocante coberto com molho artesanal e queijo "
-                "gratinado. Acompanha arroz e fritas.",
+                "Filé empanado crocante coberto com molho artesanal e queijo gratinado. Acompanha arroz e fritas.",
                 46.50,
                 "https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?w=600",
                 1
@@ -80,8 +76,7 @@ def popular_iniciais():
             (
                 "Brownie com Sorvete",
                 "Sobremesas",
-                "Brownie quente de chocolate meio amargo com bola de sorvete de "
-                "creme e calda",
+                "Brownie quente de chocolate meio amargo com bola de sorvete de creme e calda.",
                 22.90,
                 "https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=600",
                 1
@@ -89,43 +84,33 @@ def popular_iniciais():
         ]
         con.executemany(
             """
-            INSERT INTO cardapio (
-                nome, categoria, descricao, preco, imagem_url, disponivel
-            )
+            INSERT INTO cardapio (nome, categoria, descricao, preco, imagem_url, disponivel)
             VALUES (?, ?, ?, ?, ?, ?)
             """,
             iniciais
         )
-    con.commit()
+        con.commit()
     con.close()
 
+# --- CRUD CARDÁPIO ---
 def listar_cardapio(categoria=None, termo=None):
     con = conectar()
     if categoria:
         dados = con.execute(
-            """
-            SELECT * FROM cardapio
-            WHERE categoria = ?
-            ORDER BY disponivel DESC, nome ASC
-            """,
+            "SELECT * FROM cardapio WHERE categoria = ? ORDER BY disponivel DESC, nome ASC",
             (categoria,)
         ).fetchall()
     elif termo:
         dados = con.execute(
             """
-            SELECT * FROM cardapio
-            WHERE nome LIKE ? OR descricao LIKE ?
+            SELECT * FROM cardapio 
+            WHERE nome LIKE ? OR descricao LIKE ? OR categoria LIKE ?
             ORDER BY disponivel DESC, nome ASC
             """,
-            (f"%{termo}%", f"%{termo}%")
+            (f"%{termo}%", f"%{termo}%", f"%{termo}%")
         ).fetchall()
     else:
-        dados = con.execute(
-            """
-            SELECT * FROM cardapio
-            ORDER BY disponivel DESC, categoria ASC, nome ASC
-            """
-        ).fetchall()
+        dados = con.execute("SELECT * FROM cardapio ORDER BY disponivel DESC, categoria ASC, nome ASC").fetchall()
     con.close()
     return dados
 
@@ -138,7 +123,7 @@ def buscar_prato_id(id):
 def inserir_prato(nome, categoria, descricao, preco, imagem_url):
     con = conectar()
     con.execute(
-        "INSERT INTO cardapio (nome, categoria, descricao, preco, imagem_url) VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO cardapio (nome, categoria, descricao, preco, imagem_url, disponivel) VALUES (?, ?, ?, ?, ?, 1)",
         (nome, categoria, descricao, preco, imagem_url)
     )
     con.commit()
@@ -148,7 +133,7 @@ def atualizar_prato(id, nome, categoria, descricao, preco, imagem_url, disponive
     con = conectar()
     con.execute(
         """
-        UPDATE cardapio
+        UPDATE cardapio 
         SET nome = ?, categoria = ?, descricao = ?, preco = ?, imagem_url = ?, disponivel = ?
         WHERE id = ?
         """,
@@ -163,6 +148,7 @@ def excluir_prato(id):
     con.commit()
     con.close()
 
+# --- PEDIDOS / COZINHA ---
 def inserir_pedido(cliente, mesa, prato_id, quantidade, observacao):
     con = conectar()
     con.execute(
@@ -175,8 +161,8 @@ def inserir_pedido(cliente, mesa, prato_id, quantidade, observacao):
 def listar_pedidos():
     con = conectar()
     dados = con.execute("""
-        SELECT p.id, p.cliente, p.mesa, p.quantidade, p.observacao,
-        p.status, c.nome AS prato_nome, c.preco AS prato_preco
+        SELECT p.id, p.cliente, p.mesa, p.quantidade, p.observacao, p.status,
+               c.nome AS prato_nome, c.preco AS prato_preco
         FROM pedidos p
         JOIN cardapio c ON p.prato_id = c.id
         ORDER BY p.status ASC, p.id DESC
