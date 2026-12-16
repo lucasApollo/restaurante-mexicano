@@ -25,7 +25,7 @@
         {% endif %}
     </form>
 
-    <div class="garde-pratos">
+    <div class="grade-pratos">
         {% for p in pratos %}
             <article class="card-prato {% if p ['disponivel'] == 0 %} esgotado{% endif %}">
                 <div class="card-img">
@@ -51,7 +51,7 @@
                     </div>
                     <div class="admin-acoes">
                         <a href="/editar/{{ p['id'] }}" class="btn-editar">Editar</a>
-                        <a href="/excluir/{{ p['id'] }}" class="btn-excluir" onclick="return confirm('Remover {{ p['nome'] }} do cardapio?')">Excluir</a>
+                        <a href="/excluir/{{ p['id'] }}" class="btn-excluir" onclick="return confirm('Tem certeza que deseja excluir este prato?')">Excluir</a>
 
                     </div>
                 </div>
