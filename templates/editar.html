@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block titulo %}Editar Prato — Sabor & Brasa{% endblock %}
+{% block titulo %}Editar Prato — Guadalajara Grill{% endblock %}
 
 {% block conteudo %}
     <h1>Editar: {{ prato['nome'] }}</h1>
@@ -15,11 +15,11 @@
             <div class="campo">
                 <label for="categoria">Categoria:</label>
                 <select id="categoria" name="categoria">
-                    <option value="Lanches" {% if prato['categoria'] == 'Lanches' %}selected{% endif %}>Lanches</option>
-                    <option value="Pizzas" {% if prato['categoria'] == 'Pizzas' %}selected{% endif %}>Pizzas</option>
-                    <option value="Pratos Executivos" {% if prato['categoria'] == 'Pratos Executivos' %}selected{% endif %}>Pratos Executivos</option>
+                    <option value="Tacos" {% if prato['categoria'] == 'Tacos' %}selected{% endif %}>Tacos</option>
+                    <option value="Burritos" {% if prato['categoria'] == 'Burritos' %}selected{% endif %}>Burritos</option>
+                    <option value="Quesadillas" {% if prato['categoria'] == 'Quesadillas' %}selected{% endif %}>Quesadillas</option>
+                    <option value="Churros" {% if prato['categoria'] == 'Churros' %}selected{% endif %}>Churros</option>
                     <option value="Bebidas" {% if prato['categoria'] == 'Bebidas' %}selected{% endif %}>Bebidas</option>
-                    <option value="Sobremesas" {% if prato['categoria'] == 'Sobremesas' %}selected{% endif %}>Sobremesas</option>
                 </select>
             </div>
 

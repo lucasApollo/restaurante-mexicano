@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block titulo %}Cardápio — Sabor & Brasa{% endblock %}
+{% block titulo %}Cardápio — Guadalajara - Grill{% endblock %}
 
 {% block conteudo %}
     <header class="hero">
@@ -10,11 +10,11 @@
 
     <div class="filtros-categoria">
         <a href="/" class="chip {% if not categoria_ativa %}ativo{% endif %}">Todos</a>
-        <a href="/?categoria=Lanches" class="chip {% if categoria_ativa == 'Lanches' %}ativo{% endif %}">Lanches</a>
-        <a href="/?categoria=Pizzas" class="chip {% if categoria_ativa == 'Pizzas' %}ativo{% endif %}">Pizzas</a>
-        <a href="/?categoria=Pratos Executivos" class="chip {% if categoria_ativa == 'Pratos Executivos' %}ativo{% endif %}">Pratos Executivos</a>
+        <a href="/?categoria=Tacos" class="chip {% if categoria_ativa == 'Tacos' %}ativo{% endif %}">Tacos</a>
+        <a href="/?categoria=Burritos" class="chip {% if categoria_ativa == 'Burritos' %}ativo{% endif %}">Burritos</a>
+        <a href="/?categoria=Quesadillas" class="chip {% if categoria_ativa == 'Quesadillas' %}ativo{% endif %}">Quesadillas</a>
+        <a href="/?categoria=Churros" class="chip {% if categoria_ativa == 'Churros' %}ativo{% endif %}">Churros</a>
         <a href="/?categoria=Bebidas" class="chip {% if categoria_ativa == 'Bebidas' %}ativo{% endif %}">Bebidas</a>
-        <a href="/?categoria=Sobremesas" class="chip {% if categoria_ativa == 'Sobremesas' %}ativo{% endif %}">Sobremesas</a>
     </div>
 
     <form method="GET" action="/" class="barra-busca">
